@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eluma — طقوس بطيئة وشموع مساج</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2E9DC',
+            olive: '#3E4637',
+            oliveLight: '#68735E',
+            terracotta: '#A85A44',
+            charcoal: '#242622'
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #242622;
+      font-family: 'Cairo', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-olive/15">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="font-serif italic text-2xl font-semibold text-olive tracking-wide">eluma</span>
+        <span class="text-xs text-oliveLight border-r border-olive/20 pr-2.5">SLOW RITUAL</span>
+      </a>
+
+      <nav class="flex items-center gap-5 text-sm font-medium text-olive">
+        <a href="#candles" class="hover:text-terracotta transition">شموع المساج</a>
+        <a href="#oils" class="hover:text-terracotta transition">زيوت المساج</a>
+        <a href="#tools" class="hover:text-terracotta transition">الأدوات الخشبية</a>
+        <a href="#owner-panel" class="bg-olive text-cream px-3.5 py-1.5 rounded-full text-xs hover:bg-terracotta transition">لوحة الإدارة</a>
+      </nav>
+
+      <button id="cart-btn" onclick="openCartModal()" class="bg-terracotta text-cream px-4 py-2 rounded-full text-xs font-bold hover:opacity-95 transition">
+        السلة (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+    <div class="bg-sand rounded-3xl p-7 md:p-10 border border-olive/15 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-3 max-w-xl">
+        <p class="text-xs font-bold text-terracotta tracking-wider">أهلاً بكِ في عالم eluma</p>
+        <h1 class="text-2xl md:text-4xl font-bold text-olive leading-snug">
+          لحظات دافئة وهادئة مع شموع المساج والطقوس الطبيعية
+        </h1>
+        <p class="text-sm text-oliveLight leading-relaxed">
+          تحكّمي في الصور والأسعار وإضافة المنتجات مباشرة من لوحة الإدارة بالأسفل بكل سهولة.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <a href="#owner-panel" class="bg-olive text-cream px-5 py-2.5 rounded-full text-sm font-bold hover:bg-terracotta transition">
+          تعديل الصور والأسعار
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Storefront Sections -->
+  <main class="max-w-6xl mx-auto px-4 space-y-12 pb-14 flex-1 w-full">
+
+    <!-- 1. Massage Candles -->
+    <section id="candles" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-olive/15 pb-2">
+        <h2 class="text-xl font-bold text-olive">شموع المساج</h2>
+        <span class="text-xs text-oliveLight">أوعية زجاجية شفافة بفوهة سكب</span>
+      </div>
+      <div id="candles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 2. Massage Oils -->
+    <section id="oils" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-olive/15 pb-2">
+        <h2 class="text-xl font-bold text-olive">زيوت المساج</h2>
+        <span class="text-xs text-oliveLight">زجاجات بنية بزيوت ناقلة وعطرية مختارة</span>
+      </div>
+      <div id="oils-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. Wooden Massage Tools -->
+    <section id="tools" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-olive/15 pb-2">
+        <h2 class="text-xl font-bold text-olive">الأدوات الخشبية</h2>
+        <span class="text-xs text-oliveLight">أدوات مساج خشبية للجسم</span>
+      </div>
+      <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Extra Products -->
+    <section id="extra-section" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-olive/15 pb-2">
+        <h2 class="text-xl font-bold text-olive">منتجات إضافية</h2>
+        <span class="text-xs text-oliveLight">المنتجات المضافة حديثًا</span>
+      </div>
+      <div id="extra-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- OPEN OWNER PANEL (NO HIDDEN LOCKS) -->
+    <section id="owner-panel" class="bg-sand rounded-3xl border border-olive/20 p-5 md:p-7 space-y-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-olive/15 pb-4">
+        <div>
+          <h2 class="text-lg md:text-xl font-bold text-olive">لوحة إدارة المتجر (مفتوحة بالكامل)</h2>
+          <p class="text-xs text-oliveLight mt-0.5">ارفعـي الصور من جهازك مباشرة وعدّلي الأسعار وأضيفي منتجات جديدة</p>
+        </div>
+        <button type="button" onclick="resetAllData()" class="text-xs bg-cream text-terracotta border border-terracotta/30 px-3.5 py-1.5 rounded-full font-semibold hover:bg-terracotta hover:text-cream transition">
+          إعادة ضبط الافتراضي
+        </button>
+      </div>
+
+      <!-- 1. Contact & Shipping -->
+      <div class="bg-cream rounded-2xl p-5 border border-olive/15 space-y-4">
+        <h3 class="text-sm font-bold text-olive">1. إعدادات التواصل وسعر الشحن</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">رقم واتساب (مثال: 201000000000)</label>
+            <input id="owner-whatsapp" type="text" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">حساب إنستجرام</label>
+            <input id="owner-instagram" type="text" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">سعر الشحن (ج.م)</label>
+            <input id="owner-shipping" type="number" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <button type="button" onclick="saveSettings()" class="bg-olive text-cream px-5 py-2 rounded-xl text-xs font-bold hover:bg-terracotta transition">
+          حفظ الإعدادات
+        </button>
+      </div>
+
+      <!-- 2. Base Products Photos & Prices -->
+      <div class="bg-cream rounded-2xl p-5 border border-olive/15 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-olive">2. صور وأسعار المنتجات الأساسية</h3>
+          <span class="text-xs text-oliveLight">اضغطي على "اختيار صورة من الجهاز" لأي منتج لرفع صورته فورًا</span>
+        </div>
+        <div id="owner-base-items" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 3. Add New Product -->
+      <div class="bg-cream rounded-2xl p-5 border border-olive/15 space-y-4">
+        <h3 class="text-sm font-bold text-olive">3. إضافة منتج جديد</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">اسم المنتج</label>
+            <input id="new-prod-name" type="text" placeholder="مثال: شمعة مساج لافندر 150 مل" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">السعر (ج.م)</label>
+            <input id="new-prod-price" type="number" placeholder="مثال: 450" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">القسم</label>
+            <select id="new-prod-category" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm">
+              <option value="candles">شموع المساج</option>
+              <option value="oils">زيوت المساج</option>
+              <option value="tools">الأدوات الخشبية</option>
+              <option value="extra">منتجات إضافية</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-oliveLight mb-1">اختيار صورة من الجهاز</label>
+            <input id="new-prod-file" type="file" accept="image/*" onchange="handleNewProductFile(event)" class="w-full rounded-xl border border-olive/20 bg-white px-3 py-1.5 text-xs" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs text-oliveLight mb-1">أو رابط صورة (اختياري)</label>
+            <input id="new-prod-url" type="text" placeholder="https://..." class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs text-oliveLight mb-1">وصف مختصر</label>
+            <input id="new-prod-desc" type="text" placeholder="وصف قصير للمنتج..." class="w-full rounded-xl border border-olive/20 bg-white px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div id="new-prod-preview-wrap" class="hidden items-center gap-3">
+          <img id="new-prod-preview" src="" alt="معاينة" class="w-16 h-16 object-cover rounded-xl border border-olive/20" />
+          <span class="text-xs text-olive">تم اختيار الصورة بنجاح</span>
+        </div>
+        <button type="button" onclick="addNewProduct()" class="bg-terracotta text-cream px-5 py-2 rounded-xl text-xs font-bold hover:opacity-95 transition">
+          إضافة المنتج
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl max-w-md w-full p-5 space-y-4 border border-olive/20">
+      <div class="flex items-center justify-between border-b border-olive/15 pb-2">
+        <h3 class="font-bold text-olive">سلة الطلبات</h3>
+        <button onclick="closeCartModal()" class="text-xs text-terracotta font-bold">إغلاق</button>
+      </div>
+      <div id="cart-items" class="space-y-2 max-h-60 overflow-y-auto text-sm"></div>
+      <div class="border-t border-olive/15 pt-3 flex items-center justify-between text-sm font-bold text-olive">
+        <span>الإجمالي (شامل الشحن <span id="cart-shipping">0</span> ج.م):</span>
+        <span id="cart-total">0 ج.م</span>
+      </div>
+      <button onclick="checkoutWhatsapp()" class="w-full bg-olive text-cream py-2.5 rounded-xl text-sm font-bold hover:bg-terracotta transition">
+        إرسال الطلب عبر واتساب
+      </button>
+    </div>
+  </div>
+
+  <footer class="bg-sand border-t border-olive/15 py-5 text-center text-xs text-oliveLight">
+    <p>eluma — جميع الحقوق محفوظة • <span id="footer-ig">eluma.ritual</span></p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'eluma_store_v2';
+
+    const DEFAULT_DATA = {
+      settings: {
+        whatsapp: '201000000000',
+        instagram: 'eluma.ritual',
+        shipping: 50
+      },
+      products: [
+        { id: 'c1', category: 'candles', name: 'شمعة مساج فانيلا (100 مل)', price: 380, desc: 'وعاء زجاجي شفاف بفوهة سكب لطيفة.', image: '' },
+        { id: 'c2', category: 'candles', name: 'شمعة مساج لافندر (150 مل)', price: 450, desc: 'رائحة لافندر مهدئة للاسترخاء المسائي.', image: '' },
+        { id: 'c3', category: 'candles', name: 'شمعة مساج عنبر (200 مل)', price: 520, desc: 'دفء العنبر مع قوام ناعم للبشرة.', image: '' },
+        { id: 'o1', category: 'oils', name: 'زيت جوجوبا نقي', price: 290, desc: 'زجاجة بنية تحفظ نقاء الزيت وخفة امتصاصه.', image: '' },
+        { id: 'o2', category: 'oils', name: 'زيت زيتون معطر باللافندر', price: 260, desc: 'تركيبة غنية ومغذية لجلسات المساج.', image: '' },
+        { id: 't1', category: 'tools', name: 'أداة مساج خشبية متعرجة', price: 240, desc: 'تصميم خشبي مريح لتدليك الجسم.', image: '' },
+        { id: 't2', category: 'tools', name: 'أداة مساج خشبية يدوية', price: 210, desc: 'مناسبة لتخفيف الشد العضلي بلطف.', image: '' }
+      ],
+      cart: []
+    };
+
+    let state = loadState();
+    let uploadedNewImageBase64 = '';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert('حجم الصورة كبير قليلًا للتخزين التلقائي؛ جرّبي صورة أصغر حجمًا.');
+      }
+    }
+
+    function renderAll() {
+      renderSettingsInputs();
+      renderStorefront();
+      renderOwnerBaseItems();
+      renderCartBadge();
+    }
+
+    function renderSettingsInputs() {
+      document.getElementById('owner-whatsapp').value = state.settings.whatsapp || '';
+      document.getElementById('owner-instagram').value = state.settings.instagram || '';
+      document.getElementById('owner-shipping').value = state.settings.shipping ?? 0;
+      document.getElementById('footer-ig').textContent = state.settings.instagram || 'eluma.ritual';
+    }
+
+    function saveSettings() {
+      state.settings.whatsapp = document.getElementById('owner-whatsapp').value.trim();
+      state.settings.instagram = document.getElementById('owner-instagram').value.trim();
+      state.settings.shipping = Number(document.getElementById('owner-shipping').value) || 0;
+      saveState();
+      renderSettingsInputs();
+      alert('تم حفظ إعدادات التواصل والشحن بنجاح!');
+    }
+
+    function productCardHTML(p) {
+      const imgTag = p.image
+        ? `<img src="${p.image}" alt="${p.name}" class="w-full h-48 object-cover rounded-xl bg-sand" />`
+        : `<div class="w-full h-48 rounded-xl bg-sand flex items-center justify-center text-xs text-oliveLight border border-dashed border-olive/25">لا توجد صورة بعد — ارفعيها من لوحة الإدارة</div>`;
+
+      return `
+        <div class="bg-cream rounded-2xl border border-olive/15 p-4 flex flex-col justify-between gap-3 shadow-sm">
+          <div class="space-y-2.5">
+            ${imgTag}
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-olive text-base">${p.name}</h3>
+              <span class="text-terracotta font-bold text-sm whitespace-nowrap">${p.price} ج.م</span>
+            </div>
+            <p class="text-xs text-oliveLight leading-relaxed">${p.desc || ''}</p>
+          </div>
+          <button onclick="addToCart('${p.id}')" class="w-full bg-olive text-cream py-2 rounded-xl text-xs font-bold hover:bg-terracotta transition">
+            أضيفي إلى السلة
+          </button>
+        </div>
+      `;
+    }
+
+    function renderStorefront() {
+      const cats = {
+        candles: document.getElementById('candles-grid'),
+        oils: document.getElementById('oils-grid'),
+        tools: document.getElementById('tools-grid'),
+        extra: document.getElementById('extra-products-grid')
+      };
+
+      Object.values(cats).forEach(el => el.innerHTML = '');
+
+      state.products.forEach(p => {
+        const target = cats[p.category] || cats.extra;
+        target.innerHTML += productCardHTML(p);
+      });
+
+      if (!cats.extra.innerHTML.trim()) {
+        cats.extra.innerHTML = `<p class="text-xs text-oliveLight col-span-full">لم تتم إضافة منتجات إضافية بعد.</p>`;
+      }
+    }
+
+    function renderOwnerBaseItems() {
+      const container = document.getElementById('owner-base-items');
+      container.innerHTML = '';
+
+      state.products.forEach(p => {
+        const preview = p.image
+          ? `<img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover border border-olive/20 shrink-0" />`
+          : `<div class="w-16 h-16 rounded-xl bg-sand flex items-center justify-center text-[10px] text-oliveLight border border-dashed border-olive/25 shrink-0">بدون صورة</div>`;
+
+        container.innerHTML += `
+          <div class="bg-white rounded-2xl p-3.5 border border-olive/15 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              ${preview}
+              <div class="flex-1 min-w-0">
+                <p class="font-bold text-xs text-olive truncate">${p.name}</p>
+                <div class="mt-1.5 flex items-center gap-2">
+                  <label class="text-[11px] text-oliveLight">السعر:</label>
+                  <input id="price-${p.id}" type="number" value="${p.price}" class="w-24 rounded-lg border border-olive/25 px-2 py-1 text-xs" />
+                  <button type="button" onclick="updateProductPrice('${p.id}')" class="bg-olive text-cream px-2.5 py-1 rounded-lg text-[11px] font-bold hover:bg-terracotta transition">
+                    حفظ السعر
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-olive/10">
+              <label class="cursor-pointer bg-sand text-olive hover:bg-olive hover:text-cream transition px-3 py-1.5 rounded-lg text-xs font-semibold">
+                اختيار صورة من الجهاز
+                <input type="file" accept="image/*" class="hidden" onchange="updateProductImage('${p.id}', event)" />
+              </label>
+              ${p.image ? `<button type="button" onclick="removeProductImage('${p.id}')" class="text-[11px] text-terracotta underline">إزالة الصورة</button>` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function updateProductPrice(id) {
+      const input = document.getElementById(`price-${id}`);
+      const prod = state.products.find(x => x.id === id);
+      if (!prod || !input) return;
+      prod.price = Number(input.value) || 0;
+      saveState();
+      renderStorefront();
+      alert(`تم تحديث سعر "${prod.name}" إلى ${prod.price} ج.م`);
+    }
+
+    function updateProductImage(id, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const prod = state.products.find(x => x.id === id);
+        if (!prod) return;
+        prod.image = e.target.result;
+        saveState();
+        renderStorefront();
+        renderOwnerBaseItems();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeProductImage(id) {
+      const prod = state.products.find(x => x.id === id);
+      if (!prod) return;
+      prod.image = '';
+      saveState();
+      renderStorefront();
+      renderOwnerBaseItems();
+    }
+
+    function handleNewProductFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedNewImageBase64 = e.target.result;
+        const wrap = document.getElementById('new-prod-preview-wrap');
+        const img = document.getElementById('new-prod-preview');
+        img.src = uploadedNewImageBase64;
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addNewProduct() {
+      const name = document.getElementById('new-prod-name').value.trim();
+      const price = Number(document.getElementById('new-prod-price').value) || 0;
+      const category = document.getElementById('new-prod-category').value;
+      const url = document.getElementById('new-prod-url').value.trim();
+      const desc = document.getElementById('new-prod-desc').value.trim();
+
+      if (!name) {
+        alert('اكتبي اسم المنتج أولًا.');
+        return;
+      }
+
+      const finalImage = uploadedNewImageBase64 || url || '';
+      state.products.push({
+        id: 'p_' + Date.now(),
+        category,
+        name,
+        price,
+        desc,
+        image: finalImage
+      });
+
+      saveState();
+      renderStorefront();
+      renderOwnerBaseItems();
+
+      document.getElementById('new-prod-name').value = '';
+      document.getElementById('new-prod-price').value = '';
+      document.getElementById('new-prod-url').value = '';
+      document.getElementById('new-prod-desc').value = '';
+      document.getElementById('new-prod-file').value = '';
+      uploadedNewImageBase64 = '';
+      document.getElementById('new-prod-preview-wrap').classList.add('hidden');
+      document.getElementById('new-prod-preview-wrap').classList.remove('flex');
+
+      alert('تمت إضافة المنتج بنجاح!');
+    }
+
+    function addToCart(id) {
+      const prod = state.products.find(x => x.id === id);
+      if (!prod) return;
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      saveState();
+      renderCartBadge();
+    }
+
+    function renderCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalQty;
+    }
+
+    function openCartModal() {
+      const modal = document.getElementById('cart-modal');
+      const list = document.getElementById('cart-items');
+      list.innerHTML = '';
+
+      let subtotal = 0;
+      if (!state.cart.length) {
+        list.innerHTML = `<p class="text-xs text-oliveLight">السلة فارغة حاليًا.</p>`;
+      } else {
+        state.cart.forEach((item, idx) => {
+          subtotal += item.price * item.qty;
+          list.innerHTML += `
+            <div class="flex items-center justify-between bg-sand px-3 py-2 rounded-xl">
+              <div>
+                <p class="font-bold text-olive text-xs">${item.name}</p>
+                <p class="text-[11px] text-oliveLight">${item.price} ج.م × ${item.qty}</p>
+              </div>
+              <button onclick="removeCartItem(${idx})" class="text-xs text-terracotta font-bold">حذف</button>
+            </div>
+          `;
+        });
+      }
+
+      const shipping = state.cart.length ? (Number(state.settings.shipping) || 0) : 0;
+      document.getElementById('cart-shipping').textContent = shipping;
+      document.getElementById('cart-total').textContent = `${subtotal + shipping} ج.م`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById('cart-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      saveState();
+      renderCartBadge();
+      openCartModal();
+    }
+
+    function checkoutWhatsapp() {
+      if (!state.cart.length) return;
+      const phone = (state.settings.whatsapp || '').replace(/\D/g, '');
+      const shipping = Number(state.settings.shipping) || 0;
+      let lines = ['مرحبًا eluma، أود تأكيد الطلب التالي:'];
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        subtotal += item.price * item.qty;
+        lines.push(`- ${item.name} (${item.qty}) = ${item.price * item.qty} ج.م`);
+      });
+      lines.push(`الشحن: ${shipping} ج.م`);
+      lines.push(`الإجمالي: ${subtotal + shipping} ج.م`);
+
+      const msg = encodeURIComponent(lines.join('\n'));
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+
+    function resetAllData() {
+      if (!confirm('هل أنتِ متأكدة من إعادة ضبط الأسعار والصور والمنتجات إلى الحالة الافتراضية؟')) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
